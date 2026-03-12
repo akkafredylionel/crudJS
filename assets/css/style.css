@@ -1,0 +1,308 @@
+/* =========================
+   VARIABLES
+========================= */
+:root {
+    --color-primario: #6366f1;
+    --color-primario-hover: #4f46e5;
+    --color-fondo: #f1f5f9;
+    --color-card: #ffffff;
+    --color-borde: #e2e8f0;
+    --color-texto: #1e293b;
+    --color-danger: #ef4444;
+    --color-warning: #f59e0b;
+    --radio: 14px;
+    --sombra: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+    background: var(--color-fondo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    color: var(--color-texto);
+}
+
+/* =========================
+   FORMULARIO
+========================= */
+
+#formulario {
+    width: 100%;
+    max-width: 600px;
+    background: var(--color-card);
+    padding: 25px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+fieldset {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 20px;
+}
+
+legend {
+    font-weight: 600;
+    padding: 0 10px;
+    color: var(--color-primario);
+}
+
+#datosPersonal {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px ;
+}
+
+#datosPersonal img {
+    grid-column: span 2;
+    width: 95px;
+    margin: 0 auto 10px auto;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: 1px solid var(--color-borde);
+    background: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    background: white;
+}
+
+/* Redes */
+#redes {
+    margin-top: 15px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+#redes input {
+    width: auto;
+}
+
+/* =========================
+   BOTONES FORMULARIO
+========================= */
+
+#divInput {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* Botón Insertar destacado */
+#ContactoBtnInsertar,
+#ContactoBtnAplicar {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: var(--color-primario);
+    color: white;
+    transition: all 0.2s ease;
+}
+
+#ContactoBtnInsertar:hover,
+#ContactoBtnAplicar:hover {
+    background: var(--color-primario-hover);
+    transform: translateY(-1px);
+}
+
+#ContactoBtnVolver {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 10px;
+    border: 1px solid var(--color-borde);
+    background: white;
+    cursor: pointer;
+}
+
+/* =========================
+   TABLA MÁS GRANDE
+========================= */
+
+#tablaContactos {
+    margin: 20px auto;
+    width: 100%;
+    max-width: 1250px;   /* 🔥 Más grande */
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--color-card);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    font-size: 14px;  /* ligeramente más grande */
+}
+
+#tablaContactos th {
+    background: var(--color-primario);
+    color: white;
+    padding: 14px 10px;
+    font-weight: 500;
+}
+
+#tablaContactos td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--color-borde);
+    text-align: center;
+    vertical-align: middle;
+}
+
+#tablaContactos tr:last-child td {
+    border-bottom: none;
+}
+
+#tablaContactos tr:hover {
+    background: #eef2ff;
+}
+
+#tablaContactos img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* =========================
+   BOTONES ACCIONES EN COLUMNA
+========================= */
+
+#tablaContactos td:last-child {
+    display: flex;
+    flex-direction: column;   /* 🔥 vertical */
+    gap: 6px;
+    align-items: center;
+}
+
+/* Estilo individual */
+.eliminarContacto {
+    background: var(--color-danger);
+    color: white;
+}
+
+.modificarContacto {
+    background: var(--color-warning);
+    color: white;
+}
+
+.album {
+    background: #64748b;
+    color: white;
+}
+
+#tablaContactos button {
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#tablaContactos button:hover {
+    opacity: 0.85;
+}
+
+/* Botón nuevo contacto */
+#nuevoContacto {
+    display: block;
+    margin: 25px auto;
+    padding: 10px 22px;
+    font-size: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #10b981;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#nuevoContacto:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}
+
+/* Separación del input file */
+#imagen {
+    margin-top: 15px;
+    display: block;
+}
+
+.placeholder-error::placeholder {
+    color: red;
+    opacity: 1; /* importante en algunos navegadores */
+}
+
+
+/* =========================
+         BUSCADOR
+========================= */
+#buscador{
+    width: 500px;
+    height: 40px; 
+}
+#buscador::placeholder{
+    text-align: right;
+}
+#btnBuscar{
+    margin: 25px auto;
+    padding: 10px 22px;
+    font-size: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #4f46e5;
+    color: white;
+    cursor: pointer;
+}
+#selector{
+    width: 100px;
+    height: 40px; 
+}
+#divBuscador {
+    display: flex;       /* Alinea los hijos en fila */
+    align-items: center; /* Centra verticalmente si hay distintos tamaños */
+    gap: 10px;           /* Espacio entre elementos */
+}
+
+
+#divMensaje{
+  max-width:320px;
+  margin:80px auto;
+  padding:25px;
+  text-align:center;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+  font-family:sans-serif;
+}
+
