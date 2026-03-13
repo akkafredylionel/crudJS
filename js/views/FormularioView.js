@@ -1,4 +1,4 @@
-export class FormularioContactView{
+export class FormularioView{
 
     constructor() {}
 

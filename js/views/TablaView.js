@@ -1,4 +1,4 @@
-export class TableView{
+export class TablaView{
 
     constructor(data = []) {
         this.columnas = data.length ? Object.keys(data[0]) : [];
