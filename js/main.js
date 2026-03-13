@@ -1,18 +1,24 @@
 import { contactos } from "./data/contactos.js";
-import { TableView } from "./views/TableView.js";
+import { TablaView } from "./views/TablaView.js";
 import { BarraBusquedaView } from "./views/BarraBusquedaView.js";
-import { FormularioContactView } from "./views/FormularioContactView.js"
+import { FormularioView } from "./views/FormularioView.js"
 import { ContactService } from "./services/ContactService.js"; 
 import { EventManager } from "./events/EventManager.js";
-import { ContactController } from "./controllers/ContactController.js";
+import { TablaController } from "./controllers/TablaController.js";
+import { FormularioController } from "./controllers/FormularioController.js";
+import { BarraBusquedaController } from "./controllers/BarraBusquedaController.js";
 
-
-let tablaView = new TableView(contactos);
-let barraBusquedaView = new BarraBusquedaView();
-let formularioContactView = new FormularioContactView();
 let contactService = new ContactService(contactos);
-let contactController = new ContactController(tablaView,contactService,barraBusquedaView,formularioContactView,contactos);
-let eventManager = new EventManager(contactController);
+
+let tablaView = new TablaView(contactos);
+let barraBusquedaView = new BarraBusquedaView();
+let formularioView = new FormularioView();
+
+let tablaController = new TablaController(contactService,formularioView);
+let formularioController = new FormularioController(tablaView,contactService,formularioView,contactos,barraBusquedaView);
+let barraBusquedaController = new BarraBusquedaController(contactService,barraBusquedaView);
+
+let eventManager = new EventManager(tablaController,formularioController,barraBusquedaController);
 
 barraBusquedaView.generarBarraBusqueda();
 tablaView.generarTabla();
