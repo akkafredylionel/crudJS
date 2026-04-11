@@ -24,20 +24,18 @@ Todo ello a través de una interfaz sencilla e intuitiva, manipulando el DOM dir
 
 1. Clona este repositorio:
 
-```bash
+
 git clone https://github.com/akkafredylionel/crudJS.git
 
 2. Accede al directorio del proyecto:
 
-```bash
 cd crudJS
 
 3. Abre el archivo index.html en tu navegador:
 
-```bash
+open index.html
 
 (No requiere servidor ni instalación adicional.)
-open index.html
 
 ✨ Funcionalidades
 ✅ Agregar nuevos registros
